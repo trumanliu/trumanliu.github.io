@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Listing from '../components/Listing.astro';
+import { listPosts } from '../lib/posts';
+const posts = await listPosts();
+const tags = [...new Set(posts.flatMap(p => p.tags))];
+---
+<Base active="/archive/" title="标签">
+  <div class="kicker">TAGS</div>
+  <h1>标签</h1>
+  <div class="flex flex-wrap gap-5">{tags.map(tag => <a class="tag" href={'#' + encodeURIComponent(tag)}># {tag}</a>)}</div>
+  {tags.map(tag => <section>
+    <h2 id={tag}>{tag}</h2>
+    {posts.filter(p => p.tags.includes(tag)).map(post => <Listing post={post} />)}
+  </section>)}
+</Base>

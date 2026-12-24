@@ -1,0 +1,10 @@
+---
+import type { Post } from '../lib/posts';
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+<a class="line" href={post.url}>
+  <time datetime={post.date}>{post.date.replaceAll('-', '.')}</time>
+  <strong>{post.title}</strong>
+  <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+</a>

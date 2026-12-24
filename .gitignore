@@ -33,3 +33,13 @@ Temporary Items
 
 # debug file
 _site
+.bundle/
+vendor/
+.jekyll-cache/
+
+# Astro
+node_modules/
+dist/
+.astro/
+.env
+.env.*

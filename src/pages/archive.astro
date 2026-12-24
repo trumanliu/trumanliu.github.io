@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Listing from '../components/Listing.astro';
+import { listPosts } from '../lib/posts';
+const posts = await listPosts();
+const years = [...new Set(posts.map(p => p.date.slice(0, 4)))];
+---
+<Base active="/archive/" title="归档">
+  <div class="kicker">ARCHIVE</div>
+  <div class="flex items-center justify-between"><h1>归档</h1><a class="tag" href="/tags/">按标签浏览 →</a></div>
+  {years.map(year => <section>
+    <h2>{year}</h2>
+    {posts.filter(p => p.date.startsWith(year)).map(post => <Listing post={post} />)}
+  </section>)}
+</Base>

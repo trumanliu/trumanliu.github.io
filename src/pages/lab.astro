@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="实验室" active="/lab/">
+  <div class="kicker">LAB</div>
+  <h1>实验室</h1>
+  <section class="experiment">
+    <h2>夜骑配速计算器</h2>
+    <p>给下一次骑行留出多少时间？用距离和平均速度估算骑行时长，不含休息时间。</p>
+    <label>骑行距离 <output id="km">30 km</output><input aria-label="骑行距离，公里" type="range" min="5" max="150" value="30" step="5" id="distance"/></label>
+    <label>平均速度 <output id="kph">25 km/h</output><input aria-label="平均速度，公里每小时" type="range" min="10" max="45" value="25" id="speed"/></label>
+    <output id="time" aria-live="polite">预计骑行 1 小时 12 分钟</output>
+  </section>
+</Base>
+<script>
+  function calculate() {
+    const km = document.querySelector<HTMLInputElement>('#distance')!.valueAsNumber;
+    const speed = document.querySelector<HTMLInputElement>('#speed')!.valueAsNumber;
+    document.querySelector('#km')!.textContent = km + ' km';
+    document.querySelector('#kph')!.textContent = speed + ' km/h';
+    const minutes = Math.round(60 * km / speed);
+    const hours = Math.floor(minutes / 60);
+    document.querySelector('#time')!.textContent = '预计骑行 ' +
+      (hours ? hours + ' 小时 ' : '') + (minutes % 60 ? minutes % 60 + ' 分钟' : '');
+  }
+  document.querySelectorAll('.experiment input').forEach(s => s.addEventListener('input', calculate));
+  calculate();
+</script>

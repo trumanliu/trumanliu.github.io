@@ -1,0 +1,10 @@
+---
+import type { Post } from '../lib/posts';
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+<div class="meta">
+  <span data-topic={post.topic}>{post.topic}</span><b></b>
+  <time datetime={post.date} data-pagefind-meta="date">{post.date.replaceAll('-', '.')}</time>
+  <span><svg aria-hidden="true"><use href="#i-clock"/></svg>{post.minutes} 分钟阅读</span>
+</div>

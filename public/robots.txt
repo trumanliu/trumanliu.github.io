@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trumanliu.com/sitemap.xml

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 50" fill="none">
+ <defs><linearGradient id="ion" x2="1" y2="1"><stop stop-color="#baffff"/><stop offset=".48" stop-color="#4aeaff"/><stop offset="1" stop-color="#8370ff"/></linearGradient></defs>
+ <g stroke="url(#ion)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M41.8 20.3v-4.2L26 6.9 10.2 16v18L26 43.1l15.8-9.2V29" stroke-width="3.5"/>
+  <path d="M7 30q-11 16 21-1C54 15 56 3 36 12" stroke-width="2.6"/>
+ </g>
+ <circle fill="#71edff" cx="26" cy="25" r="4.6"/>
+ <circle fill="#be94ff" cx="42" cy="25" r="2"/>
+</svg>

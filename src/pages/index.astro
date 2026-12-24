@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Meta from '../components/Meta.astro';
+import { listPosts } from '../lib/posts';
+const posts = await listPosts();
+const topics = [...new Set(posts.map(p => p.topic))];
+---
+<Base>
+ <section id="home">
+  <div class="hero">
+   <img src="/assets/xinhuan.webp" fetchpriority="high" class="pano" alt="想象中的济南东部夜景。舜华路两侧是山东省大数据产业基地双塔，左侧是芯环中心，右侧楼体浮现数字人像，露台上停着一辆缠浅粉色把带的银灰色公路车。">
+   <div class="wrap hero-body">
+    <div class="intro">
+     <div class="kicker" lang="en">CARBON ODYSSEY</div>
+     <h1>在硅基智能的时代，<br>记录一个<span>碳基生命</span>的日常。</h1>
+    </div>
+    <div class="location"><svg><use href="#i-map"/></svg>济南<span>JINAN, CHINA</span></div>
+    <a class="down" href="#posts" aria-label="浏览文章"><svg><use href="#i-down"/></svg></a>
+   </div>
+  </div>
+  <div class="wrap feed" id="posts">
+   <div class="section-title">
+    <h2>最新文章</h2>
+    <div class="filters" role="group" aria-label="按主题筛选" hidden>
+      <button data-filter="" aria-pressed="true">全部</button>
+      {topics.map(t => <button data-filter={t} aria-pressed="false">{t}</button>)}
+    </div>
+   </div>
+   <div id="entries">
+    {posts.map(post =>
+      <article class="entry" data-category={post.topic}>
+        <Meta post={post} />
+        <h3><a href={post.url}>{post.title}</a></h3>
+        <p>{post.description}</p>
+        <i><svg aria-hidden="true"><use href="#i-arrow"/></svg></i>
+      </article>
+    )}
+   </div>
+   <a href="/archive/" class="all">全部归档 <svg><use href="#i-arrow"/></svg></a>
+  </div>
+ </section>
+</Base>
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters')!;
+  const buttons = filters.querySelectorAll('button');
+  const entries = document.querySelectorAll<HTMLElement>('.entry');
+  filters.hidden = false;
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const topic = button.dataset.filter;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(button === b)));
+    entries.forEach(entry => entry.hidden = Boolean(topic && topic !== entry.dataset.category));
+  }));
+</script>

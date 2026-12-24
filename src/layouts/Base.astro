@@ -1,0 +1,77 @@
+---
+import { siteName, tagline } from '../lib/posts';
+import '../styles/site.css';
+interface Props {
+  title?: string;
+  description?: string;
+  active?: string;
+  noindex?: boolean;
+}
+const { title, description = tagline, active = '/', noindex } = Astro.props;
+const navigation = [
+  ['/', '首页'], ['/#posts', '文章'], ['/lab/', '实验室'], ['/archive/', '归档'], ['/about/', '关于'],
+];
+const pageTitle = title ? title + ' · ' + siteName : siteName;
+const home = active === '/';
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  {noindex && <meta name="robots" content="noindex"/>}
+  <title>{pageTitle}</title>
+  <meta name="description" content={description}/>
+  <meta property="og:title" content={pageTitle}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:image" content={new URL('/assets/xinhuan.webp', Astro.site)}/>
+  <link rel="canonical" href={url}/>
+  <link rel="alternate" type="application/rss+xml" title={siteName} href="/feed.xml"/>
+  <link rel="icon" href="/assets/carbon.svg"/>
+  {home && <link rel="preload" as="image" href="/assets/xinhuan.webp"/>}
+  <script is:inline>
+    try { document.documentElement.dataset.theme = localStorage.getItem('carbon-theme') || 'dark' } catch {}
+  </script>
+  <script src="../scripts/site.ts"></script>
+</head>
+<body class:list={[{inner: !home}]} id="top">
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.7"/><path d="m16.5 16.5 4.8 4.8"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.7 1.7m12.6 12.6L20 20m0-16-1.7 1.7M5.7 18.3 4 20"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 0 1-10-10 9.1 9.1 0 1 0 10 10Z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+ <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a href="/" class="brand"><img src="/assets/carbon.svg" alt="" width="44" height="44">{siteName}</a>
+  <nav id="navigation" aria-label="主菜单">
+    {navigation.map(([href, label]) => <a href={href} aria-current={active === href ? 'page' : undefined}>{label}</a>)}
+  </nav>
+  <div class="tools">
+   <button id="open" aria-label="搜索文章" title="搜索文章 (⌘K)"><svg><use href="#i-search"/></svg></button>
+   <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
+   <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="切换菜单"><svg><use href="#i-bars"/></svg></button>
+  </div>
+ </div>
+</header>
+<main class:list={[{inside: !home, wrap: !home}]}><slot /></main>
+<footer class="wrap">
+  <span>© {new Date().getFullYear()} {siteName}</span>
+  <a href="/feed.xml">RSS 订阅</a>
+  <a href="#top">回到顶部 <svg><use href="#i-up"/></svg></a>
+</footer>
+<dialog aria-label="搜索文章">
+ <div class="field"><svg><use href="#i-search"/></svg><input type="search" placeholder="搜索文章、标签或正文" autofocus aria-label="搜索文章、标签或正文"><button id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+ <p role="status"></p>
+ <div id="results"></div>
+</dialog>
+</body>
+</html>

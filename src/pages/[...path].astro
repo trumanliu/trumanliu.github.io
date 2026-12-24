@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Listing from '../components/Listing.astro';
+import Meta from '../components/Meta.astro';
+import { listPosts } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await listPosts();
+  return posts.map((post, i) => ({
+    params: { path: post.path },
+    props: { post, previous: posts[i+1], next: posts[i-1] }
+  }));
+}
+const { post, previous, next } = Astro.props;
+const { Content, headings } = await render(post.entry);
+const sections = headings.filter(h => h.depth === 2);
+---
+<Base active="/#posts" title={post.title} description={post.description}>
+  <a href="/#posts" class="back"><svg><use href="#i-arrow"/></svg>全部文章</a>
+  <article data-pagefind-body>
+    <h1 data-pagefind-meta="title">{post.title}</h1>
+    <Meta post={post} />
+    {sections.length > 1 &&
+      <aside class="toc flex flex-wrap gap-x-5 gap-y-2 mt-7" aria-label="文章目录" data-pagefind-ignore>
+        目录 {sections.map(h => <a href={'#' + h.slug}>{h.text}</a>)}
+      </aside>}
+    <div class="prose"><Content /></div>
+    <div class="flex flex-wrap gap-4">
+      {post.tags.map((tag: string) => <a class="tag" href={'/tags/#' + encodeURIComponent(tag)}># {tag}</a>)}
+    </div>
+  </article>
+  <hr/>
+  {previous && <><p>上一篇</p><Listing post={previous} /></>}
+  {next && <><p class="mt-5">下一篇</p><Listing post={next} /></>}
+</Base>
